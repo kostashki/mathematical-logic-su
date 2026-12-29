@@ -1,0 +1,11 @@
+{
+  "name": "mathematical-logic-su",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs"
+  },
+  "devDependencies": {
+    "katex": "0.16.21"
+  }
+}

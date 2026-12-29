@@ -1,0 +1,33 @@
+name: Typeset the notes
+on:
+  push:
+    paths: ['latex/**', '.github/workflows/latex.yml']
+  pull_request:
+    paths: ['latex/**', '.github/workflows/latex.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  typeset:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install LuaLaTeX and Bulgarian language support
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-luatex texlive-latex-recommended texlive-lang-cyrillic texlive-fonts-recommended lmodern fonts-freefont-ttf
+      - name: Compile twice for the table of contents
+        working-directory: latex
+        run: |
+          lualatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          lualatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          mv main.pdf mathematical-logic-latex.pdf
+      - uses: actions/upload-artifact@v6
+        with:
+          name: mathematical-logic-latex
+          path: latex/mathematical-logic-latex.pdf
+          if-no-files-found: error

@@ -1,0 +1,3 @@
+original/ML.tm -text -whitespace
+mathematical-logic.pdf binary
+index.html text eol=lf linguist-generated=true

@@ -1,0 +1,23 @@
+name: Check the web edition
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  reader:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check that the HTML matches the chapters
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run build
+          git diff --exit-code -- index.html
+      - name: Test navigation and search in Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reader-test"
+          "$RUNNER_TEMP/reader-test/bin/python" -m pip install selenium==4.30.0
+          "$RUNNER_TEMP/reader-test/bin/python" .github/test_reader.py
