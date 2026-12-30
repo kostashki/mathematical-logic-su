@@ -3,13 +3,3 @@
 /research
 *~
 .DS_Store
-/node_modules
-# LuaLaTeX
-/latex/*.aux
-/latex/*.log
-/latex/*.out
-/latex/*.pdf
-/latex/*.toc
-/latex/*.fls
-/latex/*.fdb_latexmk
-/latex/*.synctex.gz
